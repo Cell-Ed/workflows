@@ -381,8 +381,8 @@ jobs:
           missing error handling on a real failure path, or missing tests the instruction files require.
 
           You must always finish with a verdict in your final message, in this session. If you are running
-          low on turns, stop reading, write the review from what you have verified, list under "Not
-          reviewed" every file or area you did not reach, and give REQUEST_CHANGES if any changed code
+          low on turns, stop reading, write the review from what you have verified, list under the
+          Not reviewed heading every file or area you did not reach, and give REQUEST_CHANGES if any changed code
           that runs was not reviewed. Never end by saying you are waiting for anything.
 
           Write your final message as the review, with no praise and no summary of the change:
