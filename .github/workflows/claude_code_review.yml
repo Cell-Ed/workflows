@@ -221,7 +221,7 @@ jobs:
     needs: settings
     runs-on: ubuntu-latest
     # Bounds the whole job; the review step has its own, shorter limit so the outcome
-    # comment and the failed check still happen when a review runs long (CEL-883).
+    # comment and the failed check still happen when a review runs long (CEL-922).
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -329,7 +329,7 @@ jobs:
             # hidden folders in the runner's home, no git config.
             ARGS="$ARGS --max-turns 150"
             ARGS="$ARGS --allowedTools \"Read,Grep,Glob\""
-            # No sub-agents or background tasks either (CEL-883): a reviewer that starts them ends
+            # No sub-agents or background tasks either (CEL-922): a reviewer that starts them ends
             # its turn "waiting for notifications" and the run exits with no verdict. One reviewer
             # reads everything itself and writes the verdict.
             ARGS="$ARGS --disallowedTools \"Agent,Task,TaskOutput,TaskStop,Monitor,BashOutput,KillShell,Bash,Write,Edit,NotebookEdit,WebFetch,WebSearch,Read(//proc/**),Read(//sys/**),Read(//home/runner/work/_temp/**),Read(~/.*/**),Read(./.git/config),Read(./.git/**/config)\""
