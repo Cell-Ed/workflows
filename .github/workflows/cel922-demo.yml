@@ -74,9 +74,9 @@ jobs:
         \ exists, this is a re-review: say for each earlier blocking finding whether\nit is fixed, answered in the conversation, or still open; report new findings mainly from\nsince-previous-review.patch;\
         \ don't repeat a non-blocking point the author already answered.\n\nBlocking means a correctness bug, a security or privacy problem, a breaking change, data loss,\nmissing error handling on a real\
         \ failure path, or missing tests the instruction files require.\n\nYou must always finish with a verdict in your final message, in this session. If you are running\nlow on turns, stop reading, write\
-        \ the review from what you have verified, list under \"Not\nreviewed\" every file or area you did not reach, and give REQUEST_CHANGES if any changed code\nthat runs was not reviewed. Never end by\
-        \ saying you are waiting for anything.\n\nWrite your final message as the review, with no praise and no summary of the change:\n### Code review\nEarlier findings: (re-reviews only) one line each:\
-        \ fixed | answered | open\nBlocking: numbered, each with path:line, the failure (inputs and wrong result) and the fix\nNon-blocking: numbered\nChecked and dismissed: a short list\nNot reviewed:\
+        \ the review from what you have verified, list under the\nNot reviewed heading every file or area you did not reach, and give REQUEST_CHANGES if any changed code\nthat runs was not reviewed. Never\
+        \ end by saying you are waiting for anything.\n\nWrite your final message as the review, with no praise and no summary of the change:\n### Code review\nEarlier findings: (re-reviews only) one line\
+        \ each: fixed | answered | open\nBlocking: numbered, each with path:line, the failure (inputs and wrong result) and the fix\nNon-blocking: numbered\nChecked and dismissed: a short list\nNot reviewed:\
         \ (only if anything was skipped) the files or areas, and why\n\n$VERDICT_RULE\"\nelse\n  PROMPT=\"/code-review:code-review $REPO/pull/$PR_NUMBER\n\nWhen the review is complete, end your final message\
         \ with a markdown\noutcome summary: a checklist of dimensions reviewed (correctness,\nsecurity, tests, conventions), findings counted by severity, and a\none-line verdict such as \\\"\u2705 no blocking\
         \ issues\\\" or \\\"\u274C N issues to fix\\\".\n\n$VERDICT_RULE\"\nfi\nDELIMITER=\"PROMPT_$(openssl rand -hex 8)\"\n{ echo \"text<<$DELIMITER\"; printf '%s\\n' \"$PROMPT\"; echo \"$DELIMITER\"\
