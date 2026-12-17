@@ -85,17 +85,25 @@ jobs:
       id: claude-review
       continue-on-error: true
       timeout-minutes: 35
-      uses: anthropics/claude-code-action@1d6de8cb0c237e7c15e9e1bdf973826ebae490cc
-      with:
-        claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        plugin_marketplaces: ''
-        plugins: ''
-        claude_args: ${{ steps.prompt.outputs.args }}
-        prompt: ${{ steps.prompt.outputs.text }}
+      env:
+        CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        PROMPT: ${{ steps.prompt.outputs.text }}
+        ARGS: ${{ steps.prompt.outputs.args }}
+      run: 'npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+
+        start=$(date +%s)
+
+        eval "claude -p \"\$PROMPT\" $ARGS --output-format json" > "$RUNNER_TEMP/result.json"
+
+        echo "elapsed_seconds=$(( $(date +%s) - start ))"
+
+        '
     - name: Show the verdict
       if: always()
       env:
-        F: ${{ steps.claude-review.outputs.execution_file }}
+        RES: ${{ runner.temp }}/result.json
         O: ${{ steps.claude-review.outcome }}
-      run: 'echo "review step outcome: $O"; jq -rs ''(if length==1 and (.[0]|type)=="array" then .[0] else . end)|[.[]|select(.type=="assistant")]|last|.message.content|map(select(.type=="text")|.text)|join("\n")''
-        "$F" | tail -n 40; jq -rs ''(if length==1 and (.[0]|type)=="array" then .[0] else . end)|[.[]|select(.type=="result")]|last|{num_turns,duration_ms}'' "$F"'
+      run: 'echo "review step outcome: $O"; jq -r ''.result'' "$RES" | tail -n 45; jq ''{num_turns,duration_ms,subtype,is_error}'' "$RES"; jq -r ''.result'' "$RES" | grep -E "^`?VERDICT: (APPROVE|REQUEST_CHANGES)`?$"
+        | tail -1
+
+        '
